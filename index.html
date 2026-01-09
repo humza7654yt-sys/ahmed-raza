@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Connect | Nawabshah Digital Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+       (function(){
+          // Your verified Public Key
+          emailjs.init("Sjlc_KbauYyaaGqz3"); 
+       })();
+    </script>
+</head>
+<body>
+
+    <div id="welcomeScreen" class="welcome-overlay">
+        <div class="welcome-content">
+            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png" class="welcome-mascot">
+            <h1>Welcome to <br><span>Community Connect</span></h1>
+            <div class="loader-line"><div class="fill"></div></div>
+        </div>
+    </div>
+
+    <div id="loginPage" class="full-page-login" style="display:none;">
+        <div class="login-card">
+            <div class="logo-wrapper" style="justify-content:center; margin-bottom: 20px;">
+                <div class="logo-icon"></div>
+            </div>
+            <h3>Staff Secure Login</h3>
+            <input type="text" id="staffId" placeholder="Admin ID">
+            <input type="password" id="staffPass" placeholder="Password">
+            <button onclick="checkSecureLogin()" class="submit-btn">Authorize Access</button>
+            <p onclick="window.location.hash=''; location.reload();" style="cursor:pointer; color:gray; font-size:0.8rem; margin-top:15px;">Return to Shop</p>
+        </div>
+    </div>
+
+    <div id="successOverlay" class="success-screen">
+        <div class="success-card">
+            <div class="mascot-circle"><img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"></div>
+            <h2>Order Received! 🚀</h2>
+            <p>Mubarak! Your order is saved and Hamza has been notified via email. Send your payment receipt on WhatsApp now.</p>
+            <button id="finalWhatsappBtn" class="submit-btn">Open WhatsApp</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo-wrapper">
+            <div class="logo-icon"></div>
+            <div class="logo-text">Community<span>Connect</span></div>
+        </div>
+        <div class="nav-links">Nawabshah's Premium Agency</div>
+    </nav>
+
+    <div id="userView">
+        <header class="hero">
+            <div class="badge">Trusted by Nawabshah Businesses</div>
+            <h1>Professional Stores <br><span>Made Simple.</span></h1>
+            <p>Get your business online in 24 hours with a custom website.</p>
+        </header>
+
+        <section class="pricing-section">
+            <div class="price-card">
+                <h3>Standard</h3>
+                <div class="price">Rs. 1,000</div>
+                <ul class="price-features">
+                    <li>✅ Professional Mobile View</li>
+                    <li>✅ WhatsApp Integration</li>
+                    <li>✅ 24h Express Delivery</li>
+                    <li>❌ No Custom Domain</li>
+                </ul>
+            </div>
+            <div class="price-card premium">
+                <div class="best-value">Best Value</div>
+                <h3>Premium</h3>
+                <div class="price">Rs. 1,500</div>
+                <ul class="price-features">
+                    <li>✅ Everything in Standard</li>
+                    <li>✅ **Free .com / .pk Domain**</li>
+                    <li>✅ **High-Speed Hosting**</li>
+                    <li>✅ SEO for Google Search</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slider-box">
+            <h4 style="text-align:center; margin-bottom: 10px;">Select Your Favorite Design 🎨</h4>
+            <div class="slider"><div class="track">
+                <div class="slide" onclick="selectTemplate('Grocery Store')"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400"><div class="label">Grocery Store</div></div>
+                <div class="slide" onclick="selectTemplate('Clothing Boutique')"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400"><div class="label">Clothing Shop</div></div>
+                <div class="slide" onclick="selectTemplate('Mobile Tech')"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"><div class="label">Mobile Shop</div></div>
+                <div class="slide" onclick="selectTemplate('Restaurant')"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400"><div class="label">Restaurant</div></div>
+                <div class="slide" onclick="selectTemplate('Grocery Store')"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400"><div class="label">Grocery Store</div></div>
+            </div></div>
+        </section>
+
+        <main class="main-grid" id="order-section">
+            <div class="form-box">
+                <h3>Order Your Website</h3>
+                <form id="bizForm">
+                    <input type="text" id="bizName" placeholder="Business Name" required>
+                    <input type="tel" id="bizPhone" placeholder="WhatsApp Number" required>
+                    <input type="text" id="bizAddress" placeholder="Shop Address (Mandatory)" required>
+                    <select id="bizPlan">
+                        <option value="Standard - 1000">Standard Plan (Rs. 1,000)</option>
+                        <option value="Premium - 1500">Premium Plan (Rs. 1,500)</option>
+                    </select>
+                    <div class="payment-area">
+                        <p><strong>JazzCash / EasyPaisa: 03123874214</strong></p>
+                        <p>Name: Hamza Ali</p>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit & Notify Hamza</button>
+                </form>
+            </div>
+
+            <div class="preview-area">
+                <div class="phone floating">
+                    <div class="screen">
+                        <div class="head" id="prevHeader">Your Shop Name</div>
+                        <div class="body">
+                            <div class="skel"></div>
+                            <div id="prevAddress" class="phone-address-preview">📍 Address Preview Here</div>
+                            <div class="skel" style="height: 100px;"></div>
+                            <div class="btn">Live Preview</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="adminView" style="display:none; padding: 40px;">
+        <h2>Incoming Orders</h2>
+        <div id="orderGrid"></div>
+        <button onclick="location.reload()" class="submit-btn" style="width:150px; background:#ef4444; margin-top:20px;">Logout</button>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
